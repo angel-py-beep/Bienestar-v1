@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Documentación - ML Apy Bienestar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 20px;
+            color: #333;
+        }
+        h1, h2, h3 {
+            color: #2c3e50;
+        }
+        h1 {
+            border-bottom: 2px solid #3498db;
+            padding-bottom: 10px;
+        }
+        h2 {
+            border-bottom: 1px solid #bdc3c7;
+            padding-bottom: 5px;
+        }
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        pre {
+            background-color: #f4f4f4;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+        ul {
+            margin-left: 20px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Documentación de ML Apy Bienestar</h1>
+    <p class="section">Esta documentación proporciona una guía completa para la aplicación web "ML Apy Bienestar", una herramienta de análisis de bienestar personal basada en machine learning. La app permite a los usuarios ingresar métricas de sueño, actividad física y estrés para obtener una predicción de su estado de bienestar, junto con recomendaciones personalizadas.</p>
+
+    <h2>Descripción General</h2>
+    <div class="section">
+        <p>ML Apy Bienestar es una aplicación web que combina un frontend moderno construido con Astro y un backend en Flask con un modelo de machine learning. El objetivo es proporcionar a los usuarios una evaluación rápida y precisa de su bienestar diario basada en tres métricas clave: horas de sueño, horas de actividad física y nivel de estrés (en porcentaje).</p>
+        <p>La app incluye funcionalidades como predicción de bienestar, simulación de escenarios y una interfaz intuitiva con navegación móvil-friendly.</p>
+    </div>
+
+    <h2>Arquitectura de la Aplicación</h2>
+    <div class="section">
+        <h3>Frontend</h3>
+        <ul>
+            <li><strong>Framework:</strong> Astro - Para generar páginas estáticas y componentes reutilizables.</li>
+            <li><strong>Lenguaje:</strong> TypeScript - Para tipado fuerte y mejor desarrollo.</li>
+            <li><strong>Estilos:</strong> Tailwind CSS - Para diseño responsivo y moderno.</li>
+            <li><strong>Estructura:</strong> Páginas en <code>src/pages/</code>, componentes en <code>src/components/</code>, layouts en <code>src/layouts/</code>.</li>
+        </ul>
+
+        <h3>Backend</h3>
+        <ul>
+            <li><strong>Framework:</strong> Flask - API REST para manejar predicciones.</li>
+            <li><strong>Modelo ML:</strong> Pipeline de scikit-learn guardado con joblib, incluyendo transformación de features (términos cuadráticos e interacciones).</li>
+            <li><strong>CORS:</strong> Habilitado para comunicación con el frontend.</li>
+            <li><strong>Puerto:</strong> 5001</li>
+        </ul>
+
+        <h3>Comunicación</h3>
+        <p>El frontend se comunica con el backend vía fetch API, enviando datos JSON y recibiendo respuestas con el resultado de la predicción.</p>
+    </div>
+
+    <h2>Funcionalidades Principales</h2>
+    <div class="section">
+        <ul>
+            <li><strong>Pantalla de Bienvenida:</strong> Introducción a la app con animaciones y enlace a la predicción.</li>
+            <li><strong>Predicción de Bienestar:</strong> Formulario para ingresar sueño, actividad y estrés. Envía datos al backend y muestra resultados con perfil, puntaje, consejo y estilos dinámicos.</li>
+            <li><strong>Simulación:</strong> Permite simular diferentes escenarios cambiando las métricas.</li>
+            <li><strong>Resultados:</strong> Visualización de predicciones con gráficos circulares, perfiles categorizados y recomendaciones.</li>
+            <li><strong>Navegación:</strong> Footer con enlaces a Inicio y Simulación, con resaltado activo.</li>
+        </ul>
+    </div>
+
+    <h2>Instalación y Configuración</h2>
+    <div class="section">
+        <h3>Requisitos Previos</h3>
+        <ul>
+            <li>Node.js (versión 16 o superior)</li>
+            <li>Python 3.8 o superior</li>
+            <li>Git</li>
+        </ul>
+
+        <h3>Instalación del Frontend</h3>
+        <pre><code>cd frontend
+npm install</code></pre>
+
+        <h3>Instalación del Backend</h3>
+        <pre><code>cd backend
+pip install flask flask-cors joblib pandas scikit-learn</code></pre>
+        <p>Asegúrate de que el archivo <code>modelo_bienestar.pkl</code> esté en la carpeta <code>backend/</code>.</p>
+
+        <h3>Ejecución</h3>
+        <p>1. Inicia el backend:</p>
+        <pre><code>cd backend
+python app.py</code></pre>
+        <p>2. Inicia el frontend:</p>
+        <pre><code>cd frontend
+npm run dev</code></pre>
+        <p>3. Abre <code>http://localhost:4321</code> en el navegador.</p>
+    </div>
+
+    <h2>Uso de la Aplicación</h2>
+    <div class="section">
+        <ol>
+            <li>Accede a la pantalla de bienvenida y haz clic en "Comenzar ahora".</li>
+            <li>Ingresa tus horas de sueño, actividad y nivel de estrés (0-100).</li>
+            <li>Haz clic en "Predecir Bienestar" para obtener resultados.</li>
+            <li>Revisa el perfil, puntaje, consejo y visualización gráfica.</li>
+            <li>Usa el footer para navegar entre secciones.</li>
+        </ol>
+    </div>
+
+    <h2>API Endpoints</h2>
+    <div class="section">
+        <h3>GET /</h3>
+        <p>Verifica el estado del backend.</p>
+        <p><strong>Respuesta:</strong></p>
+        <pre><code>{
+  "status": "online",
+  "proyecto": "Analisis de Bienestar",
+  "mensaje": "Apy funcionando corectamente"
+}</code></pre>
+
+        <h3>POST /predict</h3>
+        <p>Realiza una predicción de bienestar.</p>
+        <p><strong>Cuerpo de la solicitud:</strong></p>
+        <pre><code>{
+  "actividad": 2.0,
+  "sueno": 5.0,
+  "estres": 5.0
+}</code></pre>
+        <p><strong>Respuesta exitosa:</strong></p>
+        <pre><code>{
+  "status": "success",
+  "data": {
+    "puntaje": 39.84,
+    "perfil": "Equilibrio Neutro",
+    "consejo": "Zona de transición. Evita variaciones negativas en tu descanso.",
+    "ui": {
+      "clase_tailwind": "bg-blue-100 text-blue-800",
+      "color_hex": "#00B0FF"
+    }
+  },
+  "inputs": {
+    "actividad": 2.0,
+    "sueno": 5.0,
+    "estres": 5.0
+  }
+}</code></pre>
+    </div>
+
+    <h2>Tecnologías Utilizadas</h2>
+    <div class="section">
+        <ul>
+            <li><strong>Frontend:</strong> Astro, TypeScript, Tailwind CSS</li>
+            <li><strong>Backend:</strong> Flask, joblib, pandas, scikit-learn</li>
+            <li><strong>Modelo ML:</strong> Regresión lineal con features polinomiales</li>
+            <li><strong>Almacenamiento Temporal:</strong> localStorage para resultados</li>
+            <li><strong>Animaciones:</strong> CSS transitions y JavaScript</li>
+        </ul>
+    </div>
+
+    <h2>Estructura del Proyecto</h2>
+    <div class="section">
+        <pre><code>ml-apy-bienestar/
+├── backend/
+│   ├── app.py
+│   ├── modelo_bienestar.pkl
+│   └── bienestar.csv
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── lib/
+│   │   └── pages/
+│   ├── package.json
+│   └── tsconfig.json
+└── Documentacion.html</code></pre>
+    </div>
+
+    <h2>Solución de Problemas</h2>
+    <div class="section">
+        <ul>
+            <li><strong>Error de conexión con Flask:</strong> Asegúrate de que el backend esté ejecutándose en el puerto 5001.</li>
+            <li><strong>Modelo no encontrado:</strong> Verifica que <code>modelo_bienestar.pkl</code> esté en <code>backend/</code>.</li>
+            <li><strong>Errores de CORS:</strong> Flask-CORS está configurado, pero si hay issues, revisa la configuración.</li>
+            <li><strong>Animaciones no funcionan:</strong> Asegúrate de que JavaScript esté habilitado en el navegador.</li>
+        </ul>
+    </div>
+
+    <h2>Licencia</h2>
+    <div class="section">
+        <p>Este proyecto está bajo la licencia MIT. Consulta el archivo LICENSE para más detalles.</p>
+    </div>
+
+    <footer>
+        <p>Documentación generada el 12 de abril de 2026.</p>
+    </footer>
+</body>
+</html></content>
+<parameter name="filePath">c:\Users\LENOVO\ml-apy-bienestar\Documentacion.html
